@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  PROJECT : SyntheticLegacyJavaApp
+  PURPOSE : Synthetic Java legacy application containing 42
+            deliberate cloud-readiness anti-patterns aligned
+            to Concierto Modernize M-Basic (Cloud Readiness)
+            scan rules (cr-java-0061 through cr-java-0117).
+  ============================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.legacy</groupId>
+    <artifactId>SyntheticLegacyJavaApp</artifactId>
+
+    <!-- VIOLATION cr-java-0107: WAR packaging assumes external servlet container -->
+    <packaging>war</packaging>
+
+    <version>1.0.0-LEGACY</version>
+    <name>Synthetic Legacy Java Application</name>
+    <description>
+        Synthetic Java legacy application with deliberate cloud-readiness violations
+        for Concierto Modernize COMPASS scanner QA validation.
+    </description>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <!-- VIOLATION: Java 8 target — old LTS, missing cloud-friendly APIs -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <!-- Servlet API — WAR deployment dependency -->
+        <!-- VIOLATION cr-java-0107: servlet-api implies WAR/container deployment -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>3.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- EJB API — VIOLATION cr-java-0085: EJB 2.x container dependency -->
+        <dependency>
+            <groupId>javax.ejb</groupId>
+            <artifactId>javax.ejb-api</artifactId>
+            <version>3.2</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- JMS API — VIOLATION cr-java-0103: JMS broker dependency -->
+        <dependency>
+            <groupId>javax.jms</groupId>
+            <artifactId>javax.jms-api</artifactId>
+            <version>2.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Spring Framework (XML config) — VIOLATION cr-java-0072 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>4.3.30.RELEASE</version>
+            <!-- Spring 4.x — legacy, XML-first, not Boot-native -->
+        </dependency>
+
+        <!-- Oracle JDBC — VIOLATION cr-java-0074: vendor-specific driver -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>19.3.0.0</version>
+        </dependency>
+
+        <!-- Log4j 1.x File Appender — known CVEs, local file logging -->
+        <dependency>
+            <groupId>log4j</groupId>
+            <artifactId>log4j</artifactId>
+            <version>1.2.17</version>
+        </dependency>
+
+        <!-- ActiveMQ Client — VIOLATION cr-java-0103: JMS broker client -->
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-client</artifactId>
+            <version>5.15.14</version>
+        </dependency>
+
+        <!-- Commons Net (FTP) — VIOLATION cr-java-0115: FTP protocol -->
+        <dependency>
+            <groupId>commons-net</groupId>
+            <artifactId>commons-net</artifactId>
+            <version>3.6</version>
+        </dependency>
+
+        <!-- Guava (for in-memory cache without TTL) — VIOLATION cr-java-0067 -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>28.2-jre</version>
+        </dependency>
+
+        <!-- JavaMail (SMTP localhost) — VIOLATION cr-java-0030 equivalent -->
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>javax.mail</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <!-- VIOLATION: compiling to Java 8 bytecode -->
+                    <source>8</source>
+                    <target>8</target>
+                </configuration>
+            </plugin>
+
+            <!-- WAR plugin — VIOLATION cr-java-0107: produces WAR artifact -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
